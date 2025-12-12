@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Not</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#06060A;
+  --text:#F7F4FF;
+  --muted:#CFC6E6;
+  --pink:#FF4FD8;
+  --violet:#8B5CFF;
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.14);
+  --radius:26px;
+  --shadow:0 40px 120px rgba(0,0,0,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Inter,system-ui;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(255,79,216,.28), transparent 60%),
+    radial-gradient(700px 500px at 85% 10%, rgba(139,92,255,.22), transparent 60%),
+    linear-gradient(180deg,#05050A,#0B0814);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 20px;
+  position:relative;
+}
+
+.music-top{
+  position:absolute;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.music-btn{
+  padding:10px 26px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.25);
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+  color:#08050f;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.music-btn:disabled{
+  opacity:.6;
+  cursor:default;
+}
+
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(2.8rem,5vw,4.4rem);
+}
+.hero span{
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  color:var(--muted);
+  margin-top:20px;
+}
+
+/* GLASS */
+section{padding:120px 20px}
+.container{max-width:1200px;margin:auto;display:grid;gap:120px}
+.glass{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:60px;
+  backdrop-filter:blur(22px);
+  box-shadow:var(--shadow);
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+.glass.show{opacity:1;transform:translateY(0)}
+.from-right{grid-template-columns:.9fr 1.1fr}
+
+.image-wrap img{
+  width:100%;
+  border-radius:22px;
+}
+
+.final{text-align:center}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(20,14,30,.85);
+  border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(16px);
+  padding:14px 22px;
+  border-radius:16px;
+  font-size:.9rem;
+  opacity:0;
+  transition:.3s ease;
+}
+.toast.show{opacity:1}
+
+footer{
+  padding:50px;
+  text-align:center;
+  color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="WEGH - GÜLDÜĞÜN GÜN (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+  <!-- MÜZİK BUTONU EN ÜST -->
+  <div class="music-top">
+    <button id="musicBtn" class="music-btn">
+      🎵 Şarkı açmak istiyorsan bas
+    </button>
+  </div>
+
+  <div>
+    <h1>Merhaba Chef<br><span>Biraz</span> kırıcı olabilirim</h1>
+    <p>tamam sanal olabilir ama sen benim çok yakın arkadaşımsın la</p>
+	<p>AŞŞA KAYDIIIIR</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="glass">
+      <div>
+        <h2>Aaa bu kim acaba</h2>
+        <p>biraz göbek olabilir ama şaka şaka</p>
+      </div>
+      <div class="image-wrap">
+        <img src="b1.jpg">
+      </div>
+    </div>
+
+    <div class="glass from-right">
+      <div class="image-wrap">
+        <img src="b2.jpg">
+      </div>
+      <div>
+        <h2>Eyes don't lie.</h2>
+        <p>OF sen yine anlamazsın Gozler yalan soylemez diyor</p>
+      </div>
+    </div>
+
+    <div class="glass final">
+      <h2>Ben herkesi engellerim doğru</h2>
+      <p>
+        ama o kişi sen değilsin adamım<br>
+        BİR DAHA KÜSMİCEZ HE.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Hazırlayan: Abdullah Babaa
+</footer>
+
+<div class="toast" id="toast">Sözleşmeyi kabul ettiniz</div>
+
+<script>
+// reveal
+const cards=document.querySelectorAll('.glass');
+const io=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      x.target.classList.add('show');
+      io.unobserve(x.target);
+    }
+  })
+},{threshold:.2});
+cards.forEach(c=>io.observe(c));
+
+// 🎵 MUSIC BUTTON
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click",async()=>{
+  try{
+    music.volume = 0;
+    await music.play();
+
+    let vol = 0;
+    const fade = setInterval(()=>{
+      vol += 0.04;
+      if(vol >= 1){
+        vol = 1;
+        clearInterval(fade);
+      }
+      music.volume = vol;
+    },150);
+
+    musicBtn.disabled = true;
+    musicBtn.innerText = "🎶 Şarkı çalıyor";
+  }catch(err){
+    console.log("Müzik başlatılamadı", err);
+  }
+});
+</script>
+
+</body>
+</html>
